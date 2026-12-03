@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 BODY_PARTS = { "Nose": 0, "Neck": 1, "RShoulder": 2, "RElbow": 3, "RWrist": 4,
@@ -33,6 +32,8 @@ def pose_estimation(cap):
     while(cap.isOpened()):
         
         ret, frame = cap.read()
+        if not ret:
+            break
         frame = cv2.resize(frame,(0,0),fx = 0.5,fy = 0.5)
         
         frameWidth = frame.shape[1]
@@ -49,7 +50,7 @@ def pose_estimation(cap):
         
         
         for i in range(len(BODY_PARTS)):
-            # Slice heatmap of corresponging body's part.
+            # Slice heatmap of corresponding body's part.
             heatMap = out[0, i, :, :]
 
             _, conf, _, point = cv2.minMaxLoc(heatMap)
@@ -71,12 +72,6 @@ def pose_estimation(cap):
                 cv2.ellipse(frame, points[idFrom], (3, 3), 0, 0, 360, (0, 0, 255), cv2.FILLED)
                 cv2.ellipse(frame, points[idTo], (3, 3), 0, 0, 360, (0, 0, 255), cv2.FILLED)
                 
-        t, _ = net.getPerfProfile()
-        img = frame
-        
-        
-        size = (frameWidth, frameHeight) 
-        
         cv2.imshow('pose',frame)
         
         if cv2.waitKey(1) & 0xFF == ord('q'):
@@ -84,18 +79,6 @@ def pose_estimation(cap):
     cap.release()
 
     cv2.destroyAllWindows()
-    
-        
-    
-
-output = pose_estimation(cap = cap)
 
 
-cap.release()
-
-
-cv2.waitKey(0)
-cv2.destroyAllWindows()
-    
-    
-            
+pose_estimation(cap)

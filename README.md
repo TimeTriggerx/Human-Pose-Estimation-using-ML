@@ -10,12 +10,12 @@ Detect human body keypoints in images and video — OpenPose via OpenCV DNN, plu
 | --- | --- |
 | `pose_estimation.py` | Runs pose estimation on `stand.jpg` and saves the skeleton overlay as `OutPut-image.png` |
 | `pose_estimation_Video.py` | Runs it frame-by-frame on `run1.mp4` with a live preview (press `q` to quit) |
-| `HME_image.py` | MediaPipe Pose on `stand.jpg`, prints all 33 landmarks (x, y, z) |
+| `HME_image.py` | MediaPipe Pose on `stand.jpg`, prints all 33 landmarks (x, y, z) and saves the annotated image as `HME-output.png` |
 | `estimation_app.py` | Streamlit app — upload an image or use the demo, adjust the confidence threshold, see original vs estimated pose |
 
 ## How it works
 
-The image and video scripts load the OpenPose model (`graph_opt.pb`, included in the repo) with OpenCVs DNN module, detect 18 body parts from heatmaps, and draw the skeleton using the defined pose pairs. Confidence threshold is 0.2. The MediaPipe script uses `mp.solutions.pose` in static image mode.
+The image and video scripts load the OpenPose model (`graph_opt.pb`, included in the repo) with OpenCV's DNN module, detect 18 body parts from heatmaps, and draw the skeleton using the defined pose pairs. Confidence threshold is 0.2. The MediaPipe script uses `mp.solutions.pose` in static image mode.
 
 ![Output on a still image](OutPut-image.png)
 
@@ -25,7 +25,7 @@ The image and video scripts load the OpenPose model (`graph_opt.pb`, included in
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins `opencv-python-headless`, `streamlit`, `numpy`, `matplotlib` and `Pillow`. `mediapipe` is needed for `HME_image.py` and is not pinned there — install it separately with `pip install mediapipe`.
+`requirements.txt` pins `opencv-python-headless`, `streamlit`, `numpy`, `matplotlib`, `Pillow` and `mediapipe` (versions verified on Python 3.12).
 
 ## Usage
 

@@ -1,5 +1,9 @@
-opencv_python_headless==4.5.1.48
-streamlit==0.76.0
-numpy==1.18.5
-matplotlib==3.3.2
-Pillow==8.1.2
+opencv-python-headless==4.11.0.86
+numpy==1.26.4
+matplotlib==3.11.2
+Pillow==12.3.0
+streamlit==1.60.0
+mediapipe==0.10.15
+# Note: mediapipe pulls in opencv-contrib-python, which provides the GUI
+# build of OpenCV (cv2.imshow / waitKey) used by pose_estimation_Video.py
+# and HME_image.py. The old pins (2021) no longer install on Python 3.12.

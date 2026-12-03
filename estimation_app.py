@@ -43,14 +43,14 @@ else:
     
 st.subheader('Original Image')
 st.image(
-    image, caption=f"Original Image", use_column_width=True
+    image, caption=f"Original Image", width="stretch"
 ) 
 
 thres = st.slider('Threshold for detecting the key points',min_value = 0,value = 20, max_value = 100,step = 5)
 
 thres = thres/100
 
-@st.cache
+@st.cache_data
 def poseDetector(frame):
     frameWidth = frame.shape[1]
     frameHeight = frame.shape[0]
@@ -98,10 +98,5 @@ output = poseDetector(image)
 
 st.subheader('Positions Estimated')
 st.image(
-       output, caption=f"Positions Estimated", use_column_width=True)
-    
-st.markdown('''
-            # 
-             
-            ''')
+       output, caption=f"Positions Estimated", width="stretch")
 

@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 BODY_PARTS = { "Nose": 0, "Neck": 1, "RShoulder": 2, "RElbow": 3, "RWrist": 4,
@@ -38,7 +37,7 @@ def poseDetector(frame):
     
     points = []
     for i in range(len(BODY_PARTS)):
-        # Slice heatmap of corresponging body's part.
+        # Slice heatmap of corresponding body's part.
         heatMap = out[0, i, :, :]
 
         _, conf, _, point = cv2.minMaxLoc(heatMap)
@@ -62,22 +61,14 @@ def poseDetector(frame):
             cv2.ellipse(frame, points[idTo], (3, 3), 0, 0, 360, (0, 0, 255), cv2.FILLED)
             
             
-    t, _ = net.getPerfProfile()
-    
     return frame
 
-input = cv2.imread('stand.jpg')
+image = cv2.imread('stand.jpg')
+if image is None:
+    raise SystemExit("Could not read 'stand.jpg'. Run the script from the repo folder.")
 
-output = poseDetector(input)
+output = poseDetector(image)
 
 
-cv2.imwrite("OutPut-image.png",output)
+cv2.imwrite("OutPut-image.png", output)
 
-
-cv2.waitKey(0)
-cv2.destroyAllWindows()
-
-        
-        
-
-    
